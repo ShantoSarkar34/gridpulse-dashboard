@@ -1,3 +1,5 @@
+import { CapacityUsage } from "@/components/dashboard/CapacityUsage";
+import { DemandByHour } from "@/components/dashboard/DemandByHour";
 import { NetworkHealth } from "@/components/dashboard/NetworkHealth";
 import { WeekComparison } from "@/components/dashboard/WeekComparison";
 
@@ -6,6 +8,10 @@ export default function OverviewPage() {
     <div className="space-y-6">
       <NetworkHealth />
       <WeekComparison />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <DemandByHour />
+        <CapacityUsage />
+      </div>
     </div>
   );
 }

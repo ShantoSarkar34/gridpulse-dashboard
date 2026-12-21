@@ -97,6 +97,11 @@ export function NetworkHealth() {
                             })}
                         </ol>
                     )}
+                    {urgent.length > 5 && (
+                        <p className="mt-2 text-sm text-muted">
+                            {urgent.length - 5} more critical or warning stations are marked in the tiles.
+                        </p>
+                    )}
                 </div>
             </div>
         </section>

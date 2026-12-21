@@ -75,7 +75,7 @@ export function WeekComparison() {
                                 <XAxis dataKey="day" tickLine={false} fontSize={12} />
                                 <YAxis tickFormatter={formatNumber} width={70} axisLine={false} tickLine={false} fontSize={12} />
                                 <Tooltip formatter={(value) => metric.exact(Number(value))} />
-                                <Legend />
+                                <Legend itemSorter={null} formatter={(name) => <span className="text-muted">{name}</span>} />
                                 <Bar dataKey="previous" name="Week before" fill="#a9bdb9" />
                                 <Bar dataKey="current" name="This week" fill="var(--color-brand)" />
                             </BarChart>
