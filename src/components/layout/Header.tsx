@@ -2,6 +2,7 @@
 
 import { RotateCcw, Zap } from "lucide-react";
 import Link from "next/link";
+import { DateField } from "./DateField";
 import { useDashboard } from "./DashboardProvider";
 import { DATA_END, DATA_START } from "@/lib/data";
 import { formatDate } from "@/lib/format";
@@ -25,16 +26,10 @@ export function Header() {
                     </p>
                 </div>
                 <div className="flex flex-wrap items-end gap-3 text-xs">
-                    <label className="grid gap-1">
-                        From
-                        <input type="date" className={field} value={filters.from} min={DATA_START} max={filters.to}
-                            onChange={(e) => e.target.value && setFilters({ from: e.target.value })} />
-                    </label>
-                    <label className="grid gap-1">
-                        To
-                        <input type="date" className={field} value={filters.to} min={filters.from} max={DATA_END}
-                            onChange={(e) => e.target.value && setFilters({ to: e.target.value })} />
-                    </label>
+                    <DateField label="From" value={filters.from} min={DATA_START} max={filters.to}
+                        onPick={(from) => setFilters({ from })} />
+                    <DateField label="To" value={filters.to} min={filters.from} max={DATA_END}
+                        onPick={(to) => setFilters({ to })} />
                     <label className="grid gap-1">
                         Area
                         <select className={field} value={filters.area}

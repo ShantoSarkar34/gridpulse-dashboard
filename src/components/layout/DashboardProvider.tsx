@@ -79,7 +79,7 @@ export function DashboardProvider({ children }: { children: React.ReactNode }) {
         const merged = { ...filters, ...next };
         router.replace(`${pathname}?${new URLSearchParams({ ...merged })}`, { scroll: false });
     };
-    const resetFilters = () => router.replace(pathname, { scroll: false });
+    const resetFilters = () => setFilters({ from: DATA_START, to: DATA_END, area: "all" });
 
     return (
         <DashboardContext.Provider value={{ data, filters, setFilters, resetFilters }}>

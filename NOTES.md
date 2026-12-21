@@ -4,7 +4,7 @@ Live: https://gridpulse-dashboard.vercel.app/
 
 ## How the layout answers the three questions
 
-The overview reads top to bottom in order of urgency.
+A summary strip gives all three answers on the first screen and links to each section.
 
 1. **Is the network healthy?** Stations are counted and tiled by area as Critical,
    Warning, Watch or Healthy, using icons as well as colour. A short "Send a
