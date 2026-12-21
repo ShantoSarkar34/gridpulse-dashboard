@@ -30,7 +30,7 @@ export function CapacityUsage() {
         return picked.map((r) => ({ key: r.station.station_id, name: r.station.name, value: r.utilisation }));
     };
     const rows = view === "By area" ? areaRows() : stationRows();
-    const max = Math.max(...rows.map((r) => r.value), 0.01);
+    const max = Math.max(...stationUsage(data, filters).map((r) => r.utilisation), 0.01);
 
     return (
         <section aria-labelledby="usage" className="rounded-lg border border-line bg-surface p-5">
