@@ -1,0 +1,52 @@
+# GridPulse: Design Notes
+
+Live: https://gridpulse-dashboard.vercel.app/
+
+## How the layout answers the three questions
+
+The overview reads top to bottom in order of urgency.
+
+1. **Is the network healthy?** Stations are counted and tiled by area as Critical,
+   Warning, Watch or Healthy, using icons as well as colour. A short "Send a
+   technician first" list gives the reason and flags faults with no ticket.
+2. **This week against last week?** Revenue, energy and sessions show their change,
+   with daily bars comparing two equal 7-day periods. Both periods are labelled.
+3. **Where and when is demand highest, and where is capacity unused?** An hourly
+   chart shows the peaks. A ranked list shows the least and most used stations,
+   or areas, by share of charger time in use.
+
+Each station opens a detail view with chargers, daily trend, faults, tickets and
+sessions. Filters are kept in the URL.
+
+## Two design decisions
+
+- **Status tiles and a priority list, not a map.** A map shows location, but
+  markers can crowd and it does not rank what to fix. Tiles show all 40 stations
+  at once, grouped by area.
+- **Hourly bars, not a day-by-hour heatmap.** Weekdays were nearly identical, so a
+  heatmap would take more space to repeat the same daily pattern.
+
+## Data anomalies and handling
+
+The raw file is never edited; rules are applied when it loads.
+
+- 12 exact duplicate sessions: removed.
+- 6 negative energy values with positive revenue: treated as sign errors.
+- 9 missing revenue values: calculated as energy × station price.
+- 4 zero-duration sessions: kept in totals, add no busy time.
+- 3,240 overlapping sessions on a charger: kept; busy time counts overlaps once.
+- 2 faults resolved after the period: kept as recorded.
+- ST-018 had no sessions after 16 December and a critical fault with no ticket:
+  shown as the top priority.
+
+## Assumptions and limits
+
+The data is historical, not live. Health is judged at the end of the selected
+range, but ticket status is the latest one. "Silent" means no sessions for the
+last two days of the range. Unresolved faults do not always mean a charger is
+offline, so availability is a labelled proxy.
+
+## Use of AI
+
+I used Claude to analyse the dataset, plan the layout, fix problems and these notes, and debug errors. I set up the project, added the code, tested it and
+deployed it.
