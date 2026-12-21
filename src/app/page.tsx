@@ -6,6 +6,7 @@ import { WeekComparison } from "@/components/dashboard/WeekComparison";
 export default function OverviewPage() {
   return (
     <div className="space-y-6">
+      <h1 className="sr-only">Network operations overview</h1>
       <NetworkHealth />
       <WeekComparison />
       <div className="grid gap-6 lg:grid-cols-2">
