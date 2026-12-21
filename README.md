@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GridPulse: EV Charging Network Operations Dashboard
 
-## Getting Started
+A dashboard for a fictional network of 40 EV charging stations in Dhaka, built
+for the ASR Tech Ltd Frontend Engineering Intern assessment.
 
-First, run the development server:
+**Live:** https://gridpulse-dashboard.vercel.app/
+
+## Features
+
+- Network health by station, with a technician priority list
+- Week-over-week revenue, energy and sessions
+- Demand by hour and charger utilisation by station or area
+- Station detail: chargers, daily trend, faults, tickets and sessions
+- Date and area filters kept in the URL
+- Loading, empty and error states
+
+## Tech stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS, Recharts, Lucide React.
+No backend or database.
+
+## Run locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Use `npm run lint` to lint and `npm run build`
+for a production build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/         Overview, station page, error and not-found screens
+  components/  dashboard, stations, layout and ui components
+  data/        gridpulse-data.json (raw, never edited)
+  lib/         data cleaning, calculations and formatting
+  types/       TypeScript types
+```
 
-## Learn More
+## Data
 
-To learn more about Next.js, take a look at the following resources:
+A raw 30-day export (20 November to 19 December 2026), in BDT. All data is
+fictional. Cleaning rules are applied at load time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Limitations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Historical data, not a live feed
+- Ticket status is the latest one, because no status history is recorded
+- Charger availability is estimated from faults and session activity
+- The whole dataset is processed in the browser, which would not suit a much
+  larger network
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [NOTES.md](./NOTES.md) for design decisions and data anomalies.
