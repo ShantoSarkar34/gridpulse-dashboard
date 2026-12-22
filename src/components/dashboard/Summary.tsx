@@ -35,15 +35,15 @@ export function Summary() {
         },
     ];
 
-    return (
-        <nav aria-label="Summary" className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
-            {items.map((item) => (
-                <a key={item.href} href={item.href} className="bg-surface px-5 py-3 hover:bg-canvas">
-                    <span className="block text-sm text-muted">{item.title}</span>
-                    <span className="block text-xl font-semibold">{item.answer}</span>
-                    <span className="block text-sm text-muted">{item.detail}</span>
-                </a>
-            ))}
-        </nav>
-    );
+      return (
+    <nav aria-label="Summary" className="grid gap-px overflow-hidden rounded-lg bg-white/20 md:grid-cols-3">
+      {items.map((item) => (
+        <a key={item.href} href={item.href} className="bg-brand px-5 py-4 text-white hover:bg-brand/90">
+          <span className="block text-sm text-white/75">{item.title}</span>
+          <span className="block text-3xl font-semibold">{item.answer}</span>
+          <span className="block text-sm text-white/75">{item.detail}</span>
+        </a>
+      ))}
+    </nav>
+  );
 }

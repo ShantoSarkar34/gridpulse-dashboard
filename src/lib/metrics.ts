@@ -188,17 +188,22 @@ export function networkHealth(data: Dataset, f: Filters) {
     faults.filter((x) => x.severity === "critical").map((x) => x.charger_id),
   );
   const chargers = data.chargers.filter((c) => ids.has(c.station_id));
-  const clear = chargers.filter(
-    (c) => !down.has(c.station_id) && !critical.has(c.charger_id),
-  );
+   const atSilent = chargers.filter((c) => down.has(c.station_id)).length;
+  const withCritical = chargers.filter((c) => !down.has(c.station_id) && critical.has(c.charger_id)).length;
   return {
     stations,
     counts,
     severity,
     tickets,
-    chargers: { total: chargers.length, clear: clear.length },
+    chargers: {
+      total: chargers.length,
+      clear: chargers.length - atSilent - withCritical,
+      critical: withCritical,
+      silent: atSilent,
+    },
   };
 }
+
 
 /** Utilisation per station, least used first. */
 export function stationUsage(data: Dataset, f: Filters) {
