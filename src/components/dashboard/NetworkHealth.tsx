@@ -7,6 +7,7 @@ import { URGENCY } from "@/components/ui/urgency";
 import { formatDate } from "@/lib/format";
 import { networkHealth } from "@/lib/metrics";
 import type { Urgency } from "@/types";
+import { StatusKey } from "./StatusKey";
 
 type Health = ReturnType<typeof networkHealth>["stations"][number];
 
@@ -169,6 +170,7 @@ export function NetworkHealth() {
                     )}
                 </div>
             </div>
+            <StatusKey />
         </section>
     );
 }

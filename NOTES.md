@@ -7,10 +7,9 @@ Live: https://gridpulse-dashboard.vercel.app/
 A summary strip gives all three answers on the first screen and links to each section.
 
 1. **Is the network healthy?** Stations are counted and tiled by area as Critical,
-   Warning, Watch or Healthy, using icons as well as colour. A short "Send a
-   technician first" list gives the reason and flags faults with no ticket.
+   Warning, Watch or Healthy, using icons as well as colour. A numbered dispatch order, with its ranking rule on the page, gives the reason and flags faults with no ticket. Station health and charger health are shown separately.
 2. **This week against last week?** Revenue, energy and sessions show their change,
-   with daily bars comparing two equal 7-day periods. Both periods are labelled.
+   with daily lines comparing two equal 7-day periods are labelled.
 3. **Where and when is demand highest, and where is capacity unused?** An hourly
    chart shows the peaks. A ranked list shows the least and most used stations,
    or areas, by share of charger time in use.
