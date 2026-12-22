@@ -47,5 +47,4 @@ offline, so availability is a labelled proxy.
 
 ## Use of AI
 
-I used Claude to analyse the dataset, plan the layout, fix problems and these notes, and debug errors. I set up the project, added the code, tested it and
-deployed it.
+I used Claude as an AI development assistant to help analyze the dataset, plan the dashboard layout, generate and refine code, troubleshoot errors, and prepare these notes. I reviewed and integrated the suggested changes, set up the project, tested the application, and deployed it.
