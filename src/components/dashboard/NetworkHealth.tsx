@@ -117,7 +117,7 @@ export function NetworkHealth() {
                                         <li key={id}>
                                             <Link href={href(id)} {...link(id)} aria-label={`${s.station.name}: ${label}`}
                                                 title={`${s.station.name} (${id}): ${label}. ${reason(s)}`}
-                                                className={`flex items-center gap-1.5 rounded px-2 py-1.5 text-xs font-medium transition hover:shadow-md ${tile} ${ring(id)}`}>
+                                                className={`flex items-center gap-1.5 rounded px-2 py-1.5 text-[13px] font-medium transition hover:shadow-md ${tile} ${ring(id)}`}>
                                                 <Icon size={13} className="shrink-0" aria-hidden />
                                                 <span className="truncate">{s.station.name.replace(`${area} `, "")}</span>
                                             </Link>
@@ -127,6 +127,7 @@ export function NetworkHealth() {
                             </ul>
                         </div>
                     ))}
+                              <StatusKey />
                 </div>
 
                 <div className="border-t border-line bg-canvas p-5 lg:border-l lg:border-t-0">
@@ -170,7 +171,6 @@ export function NetworkHealth() {
                     )}
                 </div>
             </div>
-            <StatusKey />
         </section>
     );
 }

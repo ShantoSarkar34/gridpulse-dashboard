@@ -82,7 +82,7 @@ export function CapacityUsage() {
                             );
                         })}
                     </ul>
-                    <p className="mt-3 text-xs text-muted">
+                    <p className="mt-3 text-[13px] text-muted">
                         Calculated from session start and end times, with overlapping sessions counted once. It is not measured
                         power. {view === "By area" ? "Click an area to filter the dashboard." : "Click a station to open it."}
                     </p>

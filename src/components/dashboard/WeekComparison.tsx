@@ -93,7 +93,7 @@ export function WeekComparison() {
                   <span className={`flex items-center gap-1 text-sm font-medium ${down ? "text-critical" : "text-healthy"}`}>
                     <Arrow size={14} aria-hidden /> {formatChange(change)}
                   </span>
-                  <span className="block text-xs text-muted">Before: {m.headline(week.previous[m.key])}</span>
+                  <span className="block text-[13px] text-muted">Before: {m.headline(week.previous[m.key])}</span>
                 </button>
               );
             })}

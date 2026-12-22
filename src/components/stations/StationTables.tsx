@@ -1,79 +1,67 @@
 "use client";
 
-import { useState } from "react";
-import { useDashboard } from "@/components/layout/DashboardProvider";
-import { formatBDT, formatDateTime } from "@/lib/format";
-import { asOf, ticketFor } from "@/lib/metrics";
-import type { Fault, Session } from "@/types";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { formatBDT, formatDate, formatKwh } from "@/lib/format";
+import { dailyTrend } from "@/lib/metrics";
+import type { Filters, Session } from "@/types";
 
-const readable = (value: string) => value.replaceAll("_", " ").toLowerCase();
-const cell = "whitespace-nowrap py-2 pr-4 text-left";
+interface Day {
+    date: string;
+    sessions: number;
+    energy: number;
+    revenue: number;
+}
 
-function Table({ head, children }: { head: string[]; children: React.ReactNode }) {
+const named = (date: string) =>
+    new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+    });
+
+function Hover({ active, payload }: { active?: boolean; payload?: { payload: Day }[] }) {
+    const day = payload?.[0]?.payload;
+    if (!active || !day) return null;
     return (
-        <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-                <thead className="text-muted">
-                    <tr>{head.map((h) => <th key={h} className={`${cell} font-medium`}>{h}</th>)}</tr>
-                </thead>
-                <tbody className="divide-y divide-line border-t border-line">{children}</tbody>
-            </table>
+        <div className="rounded border border-line bg-surface p-3 text-sm shadow">
+            <p className="font-semibold">{named(day.date)}</p>
+            {day.sessions === 0 ? (
+                <p className="text-critical">No sessions</p>
+            ) : (
+                <>
+                    <p>{day.sessions} sessions</p>
+                    <p className="text-muted">{formatKwh(day.energy)}, {formatBDT(day.revenue)}</p>
+                </>
+            )}
         </div>
     );
 }
 
-export function FaultTable({ faults }: { faults: Fault[] }) {
-    const { data, filters } = useDashboard();
-    if (faults.length === 0) return <p className="text-sm text-muted">No faults in this period.</p>;
-
-    return (
-        <Table head={["Severity", "Fault", "Charger", "Reported", "Resolved", "Ticket (latest status)", "Technician"]}>
-            {faults.map((f) => {
-                const ticket = ticketFor(data, f, filters.to);
-                const resolved = f.resolved_at && f.resolved_at <= asOf(filters.to);
-                return (
-                    <tr key={f.fault_id}>
-                        <td className={`${cell} font-medium capitalize`}>{f.severity}</td>
-                        <td className={cell}>{readable(f.code)}</td>
-                        <td className={cell}>{f.charger_id}</td>
-                        <td className={cell}>{formatDateTime(f.reported_at)}</td>
-                        <td className={`${cell} ${resolved ? "" : "font-medium text-critical"}`}>
-                            {resolved ? formatDateTime(f.resolved_at!) : "Still open"}
-                        </td>
-                        <td className={cell}>{ticket ? readable(ticket.status) : "No ticket"}</td>
-                        <td className={cell}>{ticket?.technician ?? "Not assigned"}</td>
-                    </tr>
-                );
-            })}
-        </Table>
-    );
-}
-
-export function SessionTable({ sessions }: { sessions: Session[] }) {
-    const [limit, setLimit] = useState(10);
-    if (sessions.length === 0) return <p className="text-sm text-muted">No sessions in this period.</p>;
-    const latest = [...sessions].sort((a, b) => b.start.localeCompare(a.start));
+export function StationTrend({ sessions, filters }: { sessions: Session[]; filters: Filters }) {
+    const days = dailyTrend(sessions, filters).map((d) => ({
+        ...d,
+        fill: d.sessions === 0 ? "var(--color-critical)" : "var(--color-brand)",
+    }));
+    const quiet = days.filter((d) => d.sessions === 0).length;
 
     return (
         <>
-            <Table head={["Start", "End", "Charger", "Energy (kWh)", "Revenue", "Payment", "Data note"]}>
-                {latest.slice(0, limit).map((s) => (
-                    <tr key={s.session_id}>
-                        <td className={cell}>{formatDateTime(s.start)}</td>
-                        <td className={cell}>{formatDateTime(s.end)}</td>
-                        <td className={cell}>{s.charger_id}</td>
-                        <td className={cell}>{s.energy_kwh.toFixed(2)}</td>
-                        <td className={cell}>{formatBDT(s.revenue_bdt)}</td>
-                        <td className={cell}>{s.payment}</td>
-                        <td className={`${cell} text-warning`}>{s.flags.join(", ")}</td>
-                    </tr>
-                ))}
-            </Table>
-            {limit < latest.length && (
-                <button className="mt-3 rounded border border-line px-3 py-1.5 text-sm" onClick={() => setLimit(limit + 20)}>
-                    Show 20 more ({latest.length - limit} left)
-                </button>
+            {quiet > 0 && (
+                <p className="mb-2 text-sm text-muted">
+                    <span className="mr-1.5 inline-block size-2.5 rounded-sm bg-critical" aria-hidden />
+                    Red marks the {quiet} {quiet === 1 ? "day" : "days"} with no sessions.
+                </p>
             )}
+            <ResponsiveContainer width="100%" height={240}>
+                <BarChart data={days}>
+                    <CartesianGrid vertical={false} stroke="var(--color-line)" />
+                    <XAxis dataKey="date" tickFormatter={formatDate} minTickGap={24} tickLine={false} fontSize={12} />
+                    <YAxis width={32} allowDecimals={false} axisLine={false} tickLine={false} fontSize={12} />
+                    <Tooltip content={<Hover />} />
+                    <Bar dataKey="sessions" name="Sessions" minPointSize={3} />
+                </BarChart>
+            </ResponsiveContainer>
         </>
     );
 }

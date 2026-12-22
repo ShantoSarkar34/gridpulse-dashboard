@@ -41,6 +41,13 @@ kept as recorded. ST-018 silent since 16 Dec, critical fault F0127 has no ticket
 
 ## UI changes this session
 
+Final pass: station page has full-width charger cards (status from faults,
+silent-station override, time in use, last session), a sessions-per-day chart
+that marks zero-session days red with a day tooltip, and tables with hover and
+right-aligned numbers. Status key moved into the health grid. Small text raised
+to 13px. Verified ST-018 against the data: last session 16 Dec 23:19, zero
+sessions 17-19 Dec, critical fault F0127 has no ticket.
+
 Summary band; dispatch board with hover link between tiles and queue and a
 ranking explanation; station/charger/fault columns; line chart for the week
 with tooltip; single peak-hour highlight; capacity section with method note;

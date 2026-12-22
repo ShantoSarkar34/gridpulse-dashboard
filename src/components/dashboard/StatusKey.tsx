@@ -11,7 +11,7 @@ const RULES: Record<Urgency, string> = {
 /** Explains how each station status is decided. */
 export function StatusKey() {
     return (
-        <dl className="grid gap-3 border-t border-line px-5 py-3 text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-1 grid gap-3 border-t border-line pt-3 text-[13px] sm:col-span-4 sm:grid-cols-2 xl:grid-cols-4">
             {(Object.keys(RULES) as Urgency[]).map((level) => {
                 const { label, icon: Icon, text } = URGENCY[level];
                 return (

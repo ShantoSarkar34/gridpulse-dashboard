@@ -45,7 +45,7 @@ export function DemandByHour() {
                             <Bar dataKey="average" />
                         </BarChart>
                     </ResponsiveContainer>
-                    <ul className="mt-2 flex flex-wrap gap-4 text-xs text-muted">
+                    <ul className="mt-2 flex flex-wrap gap-4 text-[13px] text-muted">
                         {[[PEAK, "Peak hour"], [NEAR, "Within 80% of the peak"], [REST, "Other hours"]].map(([color, text]) => (
                             <li key={text} className="flex items-center gap-1.5">
                                 <span className="size-3 rounded-sm" style={{ background: color }} /> {text}

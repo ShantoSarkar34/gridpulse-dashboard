@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useDashboard } from "@/components/layout/DashboardProvider";
-import { FaultTable, SessionTable } from "@/components/stations/StationTables";
-import { StationTrend } from "@/components/stations/StationTrend";
+import { ChargerCards } from "@/components/stations/ChargerCards";
 import { URGENCY } from "@/components/ui/urgency";
-import { formatBDTShort, formatDate, formatKwh, formatNumber, formatPercent } from "@/lib/format";
-import { asOf, sessionsIn, stationHealth, totals, utilisation } from "@/lib/metrics";
+import { formatBDTShort, formatDate, formatDateTime, formatKwh, formatNumber } from "@/lib/format";
+import { asOf, sessionsIn, stationHealth, totals } from "@/lib/metrics";
+import { StationTrend } from "@/components/stations/StationTables";
+import { FaultTable, SessionTable } from "@/components/stations/StationTrend";
 
 const panel = "rounded-lg border border-line bg-surface p-5";
 
@@ -29,6 +30,9 @@ export default function StationPage() {
     const sum = totals(sessions);
     const { urgency, silent, faults: open } = stationHealth(data, station, filters.to);
     const { label, icon: Icon, text } = URGENCY[urgency];
+    const lastStart = data.sessions
+        .filter((x) => x.station_id === id && x.start.slice(0, 10) <= filters.to)
+        .reduce((max, x) => (x.start > max ? x.start : max), "");
     const history = data.faults
         .filter((f) => f.station_id === id && f.reported_at <= asOf(filters.to))
         .filter((f) => f.reported_at.slice(0, 10) >= filters.from || open.includes(f))
@@ -44,7 +48,7 @@ export default function StationPage() {
                 </p>
                 <p className={`mt-2 flex items-center gap-2 font-medium ${text}`}>
                     <Icon size={18} aria-hidden /> {label}: {open.length} open {open.length === 1 ? "fault" : "faults"}
-                    {silent && ", and no sessions for 2 days or more"}
+                    {silent && `, and no sessions since ${formatDateTime(lastStart)}`}
                 </p>
                 {filters.area !== "all" && filters.area !== station.area && (
                     <p className="mt-1 text-sm text-muted">
@@ -58,21 +62,8 @@ export default function StationPage() {
                 {formatKwh(sum.energy)}, {formatBDTShort(sum.revenue)}.
             </p>
 
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {data.chargers.filter((c) => c.station_id === id).map((c) => {
-                    const faults = open.filter((f) => f.charger_id === c.charger_id).length;
-                    return (
-                        <li key={c.charger_id} className="rounded-lg border border-line bg-surface p-4 text-sm">
-                            <p className="font-semibold">{c.charger_id}</p>
-                            <p className="text-muted">{c.type}</p>
-                            <p>{formatPercent(utilisation(sessions, [c.charger_id], range))} of time in use</p>
-                            <p className={faults ? "font-medium text-critical" : "text-healthy"}>
-                                {faults ? `${faults} open ${faults === 1 ? "fault" : "faults"}` : "No open faults"}
-                            </p>
-                        </li>
-                    );
-                })}
-            </ul>
+            <ChargerCards chargers={data.chargers.filter((c) => c.station_id === id)} sessions={sessions}
+                open={open} silent={silent} filters={range} />
 
             <section className={panel}>
                 <h2 className="mb-3 font-semibold">Sessions per day</h2>
